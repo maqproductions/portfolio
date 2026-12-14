@@ -7,19 +7,21 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: Georgia, 'Times New Roman', serif; background: #fdfaf3; color: #22302a; line-height: 1.65; }
-  nav { position: sticky; top: 0; background: #0b5d3b; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; z-index: 10; }
-  nav .brand { color: #f2c14e; font-weight: bold; font-size: 1.05rem; margin-right: auto; }
+  nav { position: sticky; top: 0; background: #0b5d3b; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; z-index: 10; }
+  nav .brand { color: #f2c14e; font-weight: bold; font-size: 1.05rem; margin-right: auto; font-family: Arial, sans-serif; }
   nav a { color: #ffffff; text-decoration: none; font-family: Arial, sans-serif; font-size: 0.92rem; }
   nav a:hover { color: #f2c14e; }
-  header { text-align: center; padding: 56px 20px 40px; background: linear-gradient(180deg, #eef5ee, #fdfaf3); }
-  header img.logo { width: 110px; height: 110px; border-radius: 24px; }
-  header h1 { font-size: 2.6rem; color: #0b5d3b; margin: 16px 0 6px; }
+  header { text-align: center; padding: 48px 20px 36px; background: linear-gradient(180deg, #eef5ee, #fdfaf3); }
+  header img.portrait { width: 230px; max-width: 70vw; height: auto; border-radius: 16px; border: 4px solid #f2c14e; }
+  header img.logo { width: 64px; height: 64px; border-radius: 14px; vertical-align: middle; margin-bottom: 10px; }
+  header h1 { font-size: 2.6rem; color: #0b5d3b; margin: 14px 0 6px; }
   header .tagline { font-size: 1.15rem; color: #8a6d1f; font-style: italic; }
   header .meta { font-family: Arial, sans-serif; font-size: 0.95rem; margin-top: 14px; color: #44554c; }
   header .meta a { color: #0b5d3b; }
-  main { max-width: 880px; margin: 0 auto; padding: 10px 22px 60px; }
-  section { margin-top: 48px; }
+  main { max-width: 900px; margin: 0 auto; padding: 10px 22px 60px; }
+  section { margin-top: 52px; scroll-margin-top: 70px; }
   h2 { color: #0b5d3b; font-size: 1.7rem; border-bottom: 3px solid #f2c14e; padding-bottom: 6px; margin-bottom: 18px; }
+  h3.sub { color: #0b5d3b; margin: 20px 0 8px; font-size: 1.2rem; }
   p { margin-bottom: 14px; font-size: 1.05rem; }
   ul { margin: 0 0 14px 22px; }
   li { margin-bottom: 6px; font-size: 1.02rem; }
@@ -27,35 +29,44 @@
   .skill-card { background: #ffffff; border: 1px solid #e3dcc8; border-top: 4px solid #0b5d3b; border-radius: 8px; padding: 18px; }
   .skill-card h3 { color: #0b5d3b; margin-bottom: 8px; font-size: 1.1rem; }
   .work { background: #ffffff; border: 1px solid #e3dcc8; border-radius: 10px; padding: 24px; margin-bottom: 30px; }
-  .work h3 { color: #0b5d3b; font-size: 1.35rem; margin-bottom: 10px; }
-  .work img { width: 100%; border-radius: 8px; border: 1px solid #ddd5bd; margin-bottom: 16px; }
+  .work h3 { color: #0b5d3b; font-size: 1.35rem; margin-bottom: 4px; }
+  .work .kind { font-family: Arial, sans-serif; color: #8a6d1f; font-weight: bold; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px; }
+  .work img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #ddd5bd; margin-bottom: 16px; }
   .work img.portrait { max-width: 420px; display: block; margin-left: auto; margin-right: auto; }
   .label { font-family: Arial, sans-serif; font-weight: bold; color: #8a6d1f; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; }
-  .work a { color: #0b5d3b; font-weight: bold; }
+  .work a, section a { color: #0b5d3b; font-weight: bold; }
   .resume-box { background: #ffffff; border: 1px solid #e3dcc8; border-radius: 10px; padding: 28px; }
   .resume-box h3 { color: #0b5d3b; margin: 18px 0 8px; font-size: 1.15rem; }
   .resume-box h3:first-child { margin-top: 0; }
-  .download { display: inline-block; background: #0b5d3b; color: #ffffff; font-family: Arial, sans-serif; font-weight: bold; padding: 12px 24px; border-radius: 8px; text-decoration: none; margin-top: 16px; }
+  .download { display: inline-block; background: #0b5d3b; color: #ffffff !important; font-family: Arial, sans-serif; font-weight: bold; padding: 12px 24px; border-radius: 8px; text-decoration: none; margin: 16px 10px 0 0; }
   .download:hover { background: #094a2f; }
+  .centerpiece { background: #0b5d3b; color: #ffffff; border-radius: 12px; padding: 28px; }
+  .centerpiece h3 { color: #f2c14e; }
+  .centerpiece a { color: #f2c14e; }
+  .centerpiece .download { background: #f2c14e; color: #0b5d3b !important; }
+  table.cal { width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 0.88rem; background: #ffffff; margin: 14px 0; }
+  table.cal th, table.cal td { border: 1px solid #ddd5bd; padding: 7px 9px; text-align: left; vertical-align: top; }
+  table.cal th { background: #0b5d3b; color: #ffffff; }
   footer { text-align: center; padding: 30px 20px 44px; background: #0b5d3b; color: #ffffff; font-family: Arial, sans-serif; font-size: 0.95rem; }
   footer a { color: #f2c14e; }
-  @media (max-width: 600px) { header h1 { font-size: 2rem; } .work { padding: 16px; } }
+  @media (max-width: 600px) { header h1 { font-size: 2rem; } .work, .centerpiece { padding: 16px; } table.cal { font-size: 0.78rem; } }
 </style>
 </head>
 <body>
 
 <nav>
   <span class="brand">Maq Productions</span>
-  <a href="#introduction">Introduction</a>
-  <a href="#skills">Skills</a>
-  <a href="#goals">Career Goals</a>
+  <a href="#home">Home</a>
+  <a href="#about">About Me</a>
+  <a href="#coursework">Selected Coursework</a>
+  <a href="#campaign">Final Campaign</a>
   <a href="#resume">Résumé</a>
-  <a href="#work">Work Examples</a>
-  <a href="#contact">Contact</a>
+  <a href="#reflection">Course Reflection</a>
 </nav>
 
-<header>
-  <img class="logo" src="img/logo.png" alt="Maq Productions camera logo">
+<header id="home">
+  <img class="logo" src="img/logo.png" alt="Maq Productions camera logo"><br>
+  <img class="portrait" src="img/portrait.jpg" alt="Professional photograph of Maqbola Nijrabi">
   <h1>Maqbola Nijrabi</h1>
   <p class="tagline">Storytelling with video, photography, and social media.</p>
   <p class="meta">Communication and Journalism student, University of New Haven<br>
@@ -64,66 +75,162 @@
 
 <main>
 
-<section id="introduction">
-  <h2>Professional Introduction</h2>
-  <p>Hello, my name is Maqbola Nijrabi. I am a Communication and Journalism student at the University of New Haven in West Haven, Connecticut. I am the creator of Maq Productions, my personal media brand for video, photography, and storytelling.</p>
-  <p>This semester in COMM 4453, Building Brands for Social Media, I learned how to build a brand with strategy. I planned a client campaign for MOVO, created content calendars, studied audiences, pitched an influencer partner for e.l.f. Cosmetics, and wrote a crisis response plan. I also produce my own work, including a podcast interview in Dari, a music video, and a digital portfolio website.</p>
-  <p>Before university, I co-founded Sisters4Sisters with PARSA in Kabul, an afterschool program serving more than 300 students, and I am a certified psychosocial peer counselor. I have over five years of experience leading youth education and empowerment programs, and I manage social media content for more than 5,000 followers. I hold a 4.0 GPA. My interests are digital branding, social media strategy, and honest storytelling. I am fluent in Dari, English, and Parachi, and I care deeply about education and the voices of women.</p>
+<section id="home-intro">
+  <h2>Home</h2>
+  <p>Hello, my name is Maqbola Nijrabi. I am a Communication and Journalism student at the University of New Haven in West Haven, Connecticut, and the creator of Maq Productions, my personal media brand for video, photography, and storytelling.</p>
+  <p>My professional interests are digital branding, social media strategy, and honest storytelling, especially for organizations that support women and education. This portfolio shows my best coursework from COMM 4453, Building Brands for Social Media, with Professor Cassella: brand research, content planning, influencer marketing, crisis communication, AI marketing, and my final MOVO campaign as the centerpiece.</p>
+  <p>Overview of my work: a 30-day client campaign for MOVO, a publishing strategy for Camp Comstock, an influencer pitch for e.l.f. Cosmetics, a crisis plan for Harbor Coffee, an AI marketing challenge for FreshStart, and my own Maq Productions portfolio and advocacy flyer.</p>
 </section>
 
-<section id="skills">
-  <h2>Professional Skills and Strengths</h2>
+<section id="about">
+  <h2>About Me</h2>
+  <p><strong>Education:</strong> University of New Haven, West Haven, CT. Bachelor of Arts in Communication and Journalism, expected May 2029. GPA 4.0.</p>
+  <p><strong>Experience:</strong> Before university, I co-founded Sisters4Sisters with PARSA in Kabul, an afterschool program serving more than 300 students. I am a certified psychosocial peer counselor. I have over five years of experience leading youth education and empowerment programs, and I create and manage social media content for more than 5,000 followers.</p>
+  <p><strong>Social media experience:</strong> This semester I planned a client campaign for MOVO, built content calendars and publishing strategies, pitched an influencer partner, wrote a crisis response plan, and used AI-assisted marketing content. I also produce my own work: a podcast interview in Dari, a music video, and a digital portfolio website.</p>
+  <p><strong>Career objectives:</strong> A career in communication and journalism, in digital branding and social media. I want to plan strategy and create video and photo content for an organization or media brand, and to grow Maq Productions into a professional media studio that tells true stories in English and Dari. I am fluent in Dari, English, and Parachi.</p>
+  <h3 class="sub">Skills and Strengths</h3>
   <div class="skills">
-    <div class="skill-card">
-      <h3>Social Media Strategy</h3>
-      <ul>
-        <li>Audience research and audience profiles</li>
-        <li>Content calendars and publishing plans</li>
-        <li>Brand voice and campaign goals</li>
-        <li>Captions for Facebook, Instagram, TikTok, and LinkedIn</li>
-        <li>Social media content creation and management for 5,000+ followers</li>
-      </ul>
-    </div>
-    <div class="skill-card">
-      <h3>Digital Branding</h3>
-      <ul>
-        <li>Brand identity and logo design</li>
-        <li>Influencer marketing and partner pitches</li>
-        <li>Crisis communication and response planning</li>
-        <li>AI-assisted marketing content</li>
-      </ul>
-    </div>
-    <div class="skill-card">
-      <h3>Content Creation</h3>
-      <ul>
-        <li>Video storytelling and editing</li>
-        <li>Photography and Photoshop design</li>
-        <li>Interviewing in Dari, English, and Parachi</li>
-        <li>Public speaking and curriculum development</li>
-        <li>Podcast recording and production</li>
-      </ul>
-    </div>
-    <div class="skill-card">
-      <h3>Tools</h3>
-      <ul>
-        <li>Premiere Pro</li>
-        <li>Photoshop</li>
-        <li>CapCut</li>
-        <li>PowerPoint and presentation design</li>
-      </ul>
-    </div>
+    <div class="skill-card"><h3>Social Media Strategy</h3><ul>
+      <li>Audience research and audience profiles</li>
+      <li>Content calendars and publishing plans</li>
+      <li>Brand voice and SMART campaign goals</li>
+      <li>Captions for Facebook, Instagram, TikTok, LinkedIn</li>
+      <li>Social media management for 5,000+ followers</li></ul></div>
+    <div class="skill-card"><h3>Digital Branding</h3><ul>
+      <li>Brand identity and logo design</li>
+      <li>Influencer marketing and partner pitches</li>
+      <li>Crisis communication and response planning</li>
+      <li>AI-assisted marketing content, used responsibly</li></ul></div>
+    <div class="skill-card"><h3>Content Creation</h3><ul>
+      <li>Video storytelling and editing</li>
+      <li>Photography and Photoshop design</li>
+      <li>Interviewing in Dari, English, and Parachi</li>
+      <li>Public speaking and curriculum development</li>
+      <li>Podcast recording and production</li></ul></div>
+    <div class="skill-card"><h3>Tools</h3><ul>
+      <li>Premiere Pro</li><li>Photoshop</li><li>CapCut</li>
+      <li>PowerPoint and presentation design</li></ul></div>
   </div>
-  <p style="margin-top:18px;">My greatest strength is storytelling. I connect a brand message to a real human story, in words, photos, and video. I am also a careful planner. Every post I plan has an audience, a purpose, and a place on the calendar.</p>
+  <p style="margin-top:18px;">My greatest strength is storytelling. I connect a brand message to a real human story, in words, photos, and video. I am also a careful planner. Every post I plan has an audience, a purpose, and a place on the calendar. My current résumé is in the <a href="#resume">Résumé section</a> below.</p>
 </section>
 
-<section id="goals">
-  <h2>Career Goals</h2>
-  <p>My goal is a career in communication and journalism, working in digital branding and social media. I want a position where I plan social media strategy and create video and photo content for an organization or media brand.</p>
-  <p>I especially want to support organizations that work for women and education. I believe a clear brand story can open doors for people. In the future, I want to grow Maq Productions into a professional media studio that tells true stories in English and Dari and helps good causes reach the world.</p>
+<section id="coursework">
+  <h2>Selected Coursework</h2>
+  <p>Six assignments that show a variety of skills. For each one: its purpose, what I hoped to accomplish, what I created, skills demonstrated, what I learned, how it applies professionally, and my individual contribution.</p>
+
+  <article class="work">
+    <h3>1. MOVO Campaign: Brand, Audience, and Content Plan</h3>
+    <p class="kind">Brand Development and Research · Content and Planning</p>
+    <img src="img/movo.png" alt="MOVO campaign presentation title slide, Better Sound Better Videos">
+    <p><span class="label">Purpose:</span> Build a social media campaign for a real brand, MOVO, maker of low-cost microphones, lights, and vlogging kits.</p>
+    <p><span class="label">What I hoped to accomplish:</span> Show that teaching first and selling second can grow a loyal creator community on a small budget.</p>
+    <p><span class="label">What I created:</span> Audience research, three content pillars (Learn to Create, Gear for Small Budgets, Creator Community), sample posts with captions and calls to action, and an editorial calendar.</p>
+    <p><span class="label">Skills demonstrated:</span> Brand analysis, audience profile, content strategy, calendar planning, client presentation.</p>
+    <p><span class="label">What I learned:</span> A clear audience makes every later decision easier, from platform choice to caption words.</p>
+    <p><span class="label">Professional application:</span> The same process works for any small brand that must earn trust before it can sell.</p>
+    <p><span class="label">My contribution:</span> Group client project. I worked on content strategy and the editorial calendar, and presented our plan. This work became my <a href="#campaign">final campaign</a>.</p>
+  </article>
+
+  <article class="work">
+    <h3>2. Camp Comstock Publishing Strategy</h3>
+    <p class="kind">Content and Planning</p>
+    <img src="img/camp.png" alt="Camp Comstock publishing strategy document, first page">
+    <p><span class="label">Purpose:</span> Explain a publishing strategy for Camp Comstock, a Girl Scout summer camp on Cayuga Lake in Ithaca, New York.</p>
+    <p><span class="label">What I hoped to accomplish:</span> Reach parents, mostly mothers 30 to 50, because parents choose and pay for camp, while also speaking to girls and young counselors.</p>
+    <p><span class="label">What I created:</span> A three-platform plan (Facebook, Instagram, TikTok), posting times and frequency, a content mix, four content pillars, a scheduling plan with Hootsuite, and an evaluation plan.</p>
+    <p><span class="label">Skills demonstrated:</span> Platform selection, timing and frequency, content mix, scheduling tools, analytics and adjustment.</p>
+    <p><span class="label">What I learned:</span> Different audiences need different platforms and different messages, even for one brand.</p>
+    <p><span class="label">Professional application:</span> Schools, camps, and nonprofits can use this plan to build trust with parents and grow registrations.</p>
+    <p><span class="label">My contribution:</span> Individual work. I researched the audience and wrote the full strategy.</p>
+  </article>
+
+  <article class="work">
+    <h3>3. e.l.f. Cosmetics Influencer Pitch</h3>
+    <p class="kind">Influencer Marketing and Analytics</p>
+    <img src="img/elf.png" alt="e.l.f. Cosmetics influencer pitch slide, why the partner fits">
+    <p><span class="label">Purpose:</span> Pitch the perfect influencer partner for e.l.f. Cosmetics and prove the fit.</p>
+    <p><span class="label">What I hoped to accomplish:</span> Show that the right creator, with the right audience and honest voice, is worth more than a famous name.</p>
+    <p><span class="label">What I created:</span> A pitch presentation explaining the partner fit in three reasons: right audience, right content, and right fit on price and trust, with disclosure and measurement ideas.</p>
+    <p><span class="label">Skills demonstrated:</span> Influencer evaluation, audience fit analysis, persuasive presentation, brand and creator matching.</p>
+    <p><span class="label">What I learned:</span> Trust is the product in influencer marketing. Disclosure protects the brand and the audience.</p>
+    <p><span class="label">Professional application:</span> I can evaluate creators for a brand and defend the choice with audience evidence.</p>
+    <p><span class="label">My contribution:</span> Group project. I helped build the pitch and presented the reasons for our partner choice.</p>
+  </article>
+
+  <article class="work">
+    <h3>4. Harbor Coffee Crisis Communication Plan</h3>
+    <p class="kind">Community and Crisis</p>
+    <img src="img/harbor.png" alt="Harbor Coffee crisis slide, what we will post">
+    <p><span class="label">Purpose:</span> Respond to a viral video crisis for Harbor Coffee with speed, honesty, and care.</p>
+    <p><span class="label">What I hoped to accomplish:</span> Protect the customer, verify facts before speaking, and rebuild trust with one clear public message.</p>
+    <p><span class="label">What I created:</span> A first-hour action plan (pause promotion, verify facts, respond), the exact public post for Instagram and TikTok, monitoring steps, and approval rules for updates.</p>
+    <p><span class="label">Skills demonstrated:</span> Crisis communication, community management, ethical decision-making, message writing under pressure.</p>
+    <p><span class="label">What I learned:</span> In a crisis, say only what is true, say it fast, and never use a customer's name.</p>
+    <p><span class="label">Professional application:</span> Every brand needs a crisis plan before a crisis. I can write one and help a team speak with one voice.</p>
+    <p><span class="label">My contribution:</span> Group project. I worked on the response message and presented my part.</p>
+  </article>
+
+  <article class="work">
+    <h3>5. FreshStart: The AI Marketing Challenge</h3>
+    <p class="kind">AI and Emerging Technology</p>
+    <img src="img/freshstart.png" alt="FreshStart sparkling water campaign slide with brand, audience, and goals">
+    <p><span class="label">Purpose:</span> Build a campaign for FreshStart, a new flavored sparkling water brand, using AI-assisted marketing content.</p>
+    <p><span class="label">What I hoped to accomplish:</span> Define the product, the audience of college students and young professionals ages 18 to 30, and three goals: be known, grow community, and drive trial.</p>
+    <p><span class="label">What I created:</span> A group presentation with brand identity, audience profile, campaign objectives, and AI-assisted content ideas, checked by human judgment.</p>
+    <p><span class="label">Skills demonstrated:</span> Brand strategy, audience profile, campaign objectives, AI-assisted content, presentation design.</p>
+    <p><span class="label">What I learned:</span> AI is fast, but it can be wrong and sound fake. A human must check facts, voice, and ethics.</p>
+    <p><span class="label">Professional application:</span> I can use AI tools for speed while protecting accuracy, authenticity, and transparency.</p>
+    <p><span class="label">My contribution:</span> Group project. I worked on the brand, audience, and campaign goals, and presented my part.</p>
+  </article>
+
+  <article class="work">
+    <h3>6. Maq Productions Portfolio and Education Flyer</h3>
+    <p class="kind">Visual Identity and Advocacy Storytelling</p>
+    <img class="portrait" src="img/flyer.jpg" alt="Photoshop flyer, Education Is Our Right, We Stand for Equality, We Stand for Justice">
+    <p><span class="label">Purpose:</span> Build my own media brand, Maq Productions, and speak for Afghan women's education.</p>
+    <p><span class="label">What I hoped to accomplish:</span> Show my logo, video, photography, and design work in one professional place.</p>
+    <p><span class="label">What I created:</span> A camera logo, this Photoshop flyer, a digital portfolio website with my intro video and projects, a music video, and a podcast interview in Dari.</p>
+    <p><span class="label">Skills demonstrated:</span> Photoshop design, visual identity, website building, video production, advocacy storytelling.</p>
+    <p><span class="label">What I learned:</span> A personal brand needs the same strategy as a client brand: audience, voice, and consistent design.</p>
+    <p><span class="label">Professional application:</span> This is the brand I will grow into a media studio for true stories in English and Dari.</p>
+    <p><span class="label">My contribution:</span> Individual work. I created the flyer, the logo, and the portfolio myself.</p>
+    <p>Live portfolio: <a href="https://maqproductions.github.io/">maqproductions.github.io</a><br>
+    Music video: <a href="https://youtu.be/-4GJQQrCJKo">youtube.com, Music video Maq</a><br>
+    Podcast: <a href="https://youtu.be/qgLOcvL30xQ">youtube.com, Podcast Final</a></p>
+  </article>
+</section>
+
+<section id="campaign">
+  <h2>Final Campaign: MOVO</h2>
+  <div class="centerpiece">
+    <h3>Better Sound. Better Videos.</h3>
+    <p>The centerpiece of my portfolio. A 30-day social media campaign for MOVO (Movo Photo), maker of low-cost microphones, lights, and vlogging kits. Hero products, the VXR10 microphone and smartphone video kit, cost $39.95 each, under $60. Brand personality: a friendly teacher. Simple words, honest prices, no pressure to buy. My strategy: teaching first, selling second.</p>
+    <p><strong>Audience:</strong> New creators, 18 to 34. Students, young workers, and small YouTubers with little money who learn from short videos on their phones and want a community.</p>
+    <p><strong>Three SMART objectives, 30 days (targets, not results):</strong> grow Instagram and TikTok followers by 20%; reach 400,000 short-video views; earn 1,500 clicks to MOVO product pages.</p>
+    <p><strong>Strategy:</strong> Instagram Monday and Wednesday 6:00 p.m. and Saturday 11:00 a.m. to save and shop. TikTok Tuesday and Thursday 7:00 p.m. to discover. YouTube Shorts Friday 6:00 p.m. for search. Five posts a week. Pillars: Learn to Create, Gear for Small Budgets, Creator Community. Balance: Educational 40%, Entertaining 25%, Community 20%, Promotional 15%.</p>
+    <p><strong>Creative content:</strong> A 20-second sound test video (phone mic vs MOVO mic, "Same voice. Better sound. $39.95," call to action: comment SOUND), a "3 Tools Under $60" carousel (call to action: save this list), a Meet Ana creator story post, ad copy ("Your phone camera is good. Your phone sound is not," Shop Now, proposed $350 test budget), and a creator-teacher collaboration with clear sponsored disclosure.</p>
+    <p><strong>Community management:</strong> Fast, honest replies. Positive comments get warmth and an invitation to tag MOVO. Problems get a public sorry, then private help. In a crisis: pause scheduled posts, verify facts, one honest update, never delete honest comments, protect customer privacy.</p>
+    <p><strong>AI:</strong> AI helps with caption drafts, ideas, social listening, and analytics. A human checks every fact and price. We disclose AI and sponsored content. Tools schedule. People judge.</p>
+    <p><strong>Measurement plan:</strong> KPIs are reach and impressions, engagement (saves and shares matter most), follower growth, traffic and click-throughs, conversions and ROI, and sentiment. Data comes from platform analytics and Hootsuite, reviewed every week. If a post is weak, change one thing (time, format, or first three seconds) and test again. All projected numbers are labeled targets.</p>
+    <a class="download" href="MOVO_Final_Campaign_Presentation_Cassella.pptx">Download Final PowerPoint</a>
+    <a class="download" href="MOVO_Final_Campaign_Presentation_Cassella.pdf">View Presentation PDF</a>
+    <a class="download" href="MOVO_30_Day_Content_Calendar.docx">Download 30-Day Calendar</a>
+  </div>
+
+  <h3 class="sub">30-Day Content Calendar, January 4 to February 2, 2027</h3>
+  <p>Five posts a week, plus Sunday stories, polls, and replies. The full dated calendar with every post, call to action, promotion, and objective is in the download above.</p>
+  <table class="cal">
+    <tr><th>Week</th><th>Theme and Pillar</th><th>Posts</th></tr>
+    <tr><td>Week 1</td><td>Sound Basics · Learn to Create</td><td>Mic close or far image; phone vs MOVO sound test; bedroom kit Reel; 3 sound mistakes; best-of-week Short; creator check-in; Sunday poll</td></tr>
+    <tr><td>Week 2</td><td>Under $60 · Gear for Small Budgets</td><td>3 tools carousel; kit unboxing; one light, three looks; singing mic Q&amp;A; best-of-week Short; kit sale post; Sunday poll</td></tr>
+    <tr><td>Week 3</td><td>Creator Stories · Creator Community</td><td>Meet Ana; Ana first video vs today; Ana's best tip; room echo Q&amp;A; Ana Short; Sound Challenge launch; Sunday follower shares</td></tr>
+    <tr><td>Week 4</td><td>Grow With Confidence · Learn + Community</td><td>First kit checklist; one-light before and after; creator-teacher honest test; interview mic Q&amp;A; best-of-week Short; challenge winners; Sunday thank-you poll</td></tr>
+    <tr><td>Days 29 to 30</td><td>Closing</td><td>Best lessons carousel; "Your turn" video with comment SOUND call to action</td></tr>
+  </table>
 </section>
 
 <section id="resume">
-  <h2>Professional Résumé</h2>
+  <h2>Résumé</h2>
   <div class="resume-box">
     <p><strong>MAQBOLA NIJRABI</strong><br>
     <a href="mailto:mnijr1@unh.newhaven.edu">mnijr1@unh.newhaven.edu</a> | <a href="https://www.linkedin.com/in/maqbola-nijrabi-498141387">LinkedIn: maqbola-nijrabi</a></p>
@@ -167,51 +274,15 @@
       <li>Leadership Training, PARSA Training Institute</li>
     </ul>
   </div>
+  
   <a class="download" href="resume.pdf">Download Résumé (PDF)</a>
 </section>
 
-<section id="work">
-  <h2>Four Examples of My Work</h2>
-
-  <article class="work">
-    <h3>1. MOVO Final Client Presentation and Three-Week Editorial Calendar</h3>
-    <img src="img/movo.png" alt="MOVO final client presentation title slide, Better Sound Better Videos">
-    <p>A social media campaign for MOVO, a brand of low-cost microphones, lights, and vlogging kits for new creators. Our idea was teaching first and selling second. The campaign included audience research, content pillars, and a three-week editorial calendar with five posts every week.</p>
-    <p><span class="label">Skills demonstrated:</span> social media strategy, audience research, content calendar planning, brand voice, client presentation.</p>
-    <p><span class="label">My contribution:</span> This was a group client project. I worked on the content strategy and the three-week editorial calendar, and I presented our plan.</p>
-  </article>
-
-  <article class="work">
-    <h3>2. FreshStart: The AI Marketing Challenge</h3>
-    <img src="img/freshstart.png" alt="FreshStart sparkling water campaign slide with brand, audience, and goals">
-    <p>A group presentation for FreshStart, a new flavored sparkling water brand. We defined the product, the audience of college students and young professionals ages 18 to 30, and three campaign goals: be known, grow community, and drive trial. We used AI-assisted content to build the campaign.</p>
-    <p><span class="label">Skills demonstrated:</span> brand strategy, audience profile, campaign objectives, AI-assisted marketing content, presentation design.</p>
-    <p><span class="label">My contribution:</span> This was a group project. I worked on the brand, audience, and campaign goals, and I presented my part to the class.</p>
-  </article>
-
-  <article class="work">
-    <h3>3. e.l.f. Cosmetics Influencer Pitch: Pitch the Perfect Partner</h3>
-    <img src="img/elf.png" alt="e.l.f. Cosmetics influencer pitch slide, why the partner fits in three reasons">
-    <p>An influencer marketing pitch for e.l.f. Cosmetics. We chose a creator partner and explained the fit in three reasons: right audience, right content, and right fit on price and trust. The pitch shows how an honest creator voice can sell an affordable beauty brand.</p>
-    <p><span class="label">Skills demonstrated:</span> influencer marketing, audience fit analysis, persuasive presentation, brand and creator matching.</p>
-    <p><span class="label">My contribution:</span> This was a group project. I helped build the pitch and presented the reasons for our partner choice.</p>
-  </article>
-
-  <article class="work">
-    <h3>4. Maq Productions Portfolio and Education Is Our Right Flyer</h3>
-    <img class="portrait" src="img/flyer.jpg" alt="Photoshop flyer, Education Is Our Right, We Stand for Equality, We Stand for Justice">
-    <p>My individual multimedia work under my brand, Maq Productions. I designed this Photoshop flyer for Afghan women's education, created my camera logo, and built my digital portfolio website with my intro video and projects. My work is also on my YouTube channel, Maqbola Nijrabi.</p>
-    <p><span class="label">Skills demonstrated:</span> Photoshop design, visual identity and logo design, website building, video production, advocacy storytelling.</p>
-    <p><span class="label">My contribution:</span> Individual work. I created the flyer, the logo, and the portfolio myself.</p>
-    <p>See the live portfolio: <a href="https://maqproductions.github.io/">maqproductions.github.io</a><br>
-    Watch my music video: <a href="https://youtu.be/-4GJQQrCJKo">youtube.com, Music video Maq</a><br>
-    Listen to my podcast: <a href="https://youtu.be/qgLOcvL30xQ">youtube.com, Podcast Final</a></p>
-  </article>
-</section>
-
-<section id="contact">
-  <h2>Contact</h2>
-  <p>Thank you for visiting my portfolio. I welcome opportunities in digital branding, social media, and multimedia storytelling.</p>
+<section id="reflection">
+  <h2>Course Reflection</h2>
+  <p>My full course reflection, 539 words, answers all seven questions from Professor Cassella: the three most important things I learned, how my understanding changed, my strongest assignment, my strategic decisions in the final campaign, challenges I overcame, how AI will influence social media marketing, and how this course prepared me for my career.</p>
+  <p>In short: I learned to know the audience, plan with strategy, and measure results. I moved from posting for likes to building trust. My strongest work was the MOVO campaign. AI will make marketing faster, but humans must protect truth and voice. This course, with my Sisters4Sisters experience, prepared me to help organizations tell true stories and grow with trust.</p>
+  <p>The complete reflection is submitted with my final materials on Canvas. Thank you for visiting my portfolio.</p>
   <p>Email: <a href="mailto:mnijr1@unh.newhaven.edu">mnijr1@unh.newhaven.edu</a><br>
   Portfolio: <a href="https://maqproductions.github.io/">maqproductions.github.io</a><br>
   YouTube: <a href="https://www.youtube.com/@MaqbolaNijrabi-v4v">Maqbola Nijrabi (@MaqbolaNijrabi-v4v)</a><br>
